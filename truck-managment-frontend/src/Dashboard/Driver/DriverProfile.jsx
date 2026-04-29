@@ -191,6 +191,11 @@ const DriverProfile = () => {
                 {driverInfo.pay_mode || 'Driver'}
               </span>
             </p>
+            {driverInfo.pay_mode === 'Sub-contractor' && (
+              <p style={{ fontSize: "16px" }}>
+                <strong>GST Number:</strong> {driverInfo.gst_number || 'N/A'}
+              </p>
+            )}
             {driverInfo.phone && (
               <p style={{ fontSize: "16px" }}>
                 <strong>Phone:</strong> {driverInfo.phone}

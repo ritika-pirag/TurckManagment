@@ -16,6 +16,7 @@ const companyRoutes = require('./routes/companyRoutes');
 const invoiceRoutes = require('./routes/invoiceRoutes');   // NEW
 const paymentRoutes = require('./routes/paymentRoutes');   // NEW
 const inspectionRoutes = require('./routes/inspectionRoutes'); // NEW
+const { ensureDatabaseSchema } = require('./utils/dbMigration');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -58,10 +59,21 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📍 Health check: http://localhost:${PORT}/api/health`);
-});
+const startServer = async () => {
+  try {
+    // Run auto-migrations
+    await ensureDatabaseSchema();
+    
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on port ${PORT}`);
+      console.log(`📍 Health check: http://localhost:${PORT}/api/health`);
+    });
+  } catch (error) {
+    console.error('Failed to start server:', error);
+  }
+};
+
+startServer();
 
 module.exports = app;
 

@@ -47,6 +47,7 @@ function AddDriver() {
     default_pay_rate: '',
     pin: '',
     pay_mode: 'Driver',
+    gst_number: '',
   });
 
   // Fetch drivers on component mount
@@ -120,6 +121,10 @@ function AddDriver() {
     } else if (formData.pin.length !== 4 || !/^\d{4}$/.test(formData.pin)) {
       newErrors.pin = 'PIN must be a 4-digit number.';
     }
+
+    if (formData.pay_mode === 'Sub-contractor' && !formData.gst_number) {
+      newErrors.gst_number = 'GST Number is required for sub-contractors.';
+    }
     return newErrors;
   };
 
@@ -149,6 +154,8 @@ function AddDriver() {
           phone: '',
           default_pay_rate: '',
           pin: '',
+          pay_mode: 'Driver',
+          gst_number: '',
         });
         setTimeout(() => setShowToast(false), 5000);
       }
@@ -235,6 +242,7 @@ function AddDriver() {
       default_pay_rate: '',
       pin: '',
       pay_mode: 'Driver',
+      gst_number: '',
     });
     setErrors({});
   };
@@ -261,6 +269,7 @@ function AddDriver() {
       phone: '',
       default_pay_rate: '',
       pin: '',
+      gst_number: '',
     });
     setErrors({});
   };
@@ -275,6 +284,7 @@ function AddDriver() {
       default_pay_rate: driver.default_pay_rate,
       pin: '', // Don't show PIN
       pay_mode: driver.pay_mode || 'Driver',
+      gst_number: driver.gst_number || '',
     });
     setShowEditModal(true);
   };
@@ -596,6 +606,23 @@ function AddDriver() {
                   Sub-contractors get automatic 5% GST on their pay.
                 </Form.Text>
               </Col>
+              {formData.pay_mode === 'Sub-contractor' && (
+                <Col xs={12} md={6} className="mb-3">
+                  <Form.Label htmlFor="gst_number">GST Number</Form.Label>
+                  <Form.Control
+                    id="gst_number"
+                    type="text"
+                    name="gst_number"
+                    value={formData.gst_number}
+                    onChange={handleChange}
+                    placeholder="e.g., 123456789 RT0001"
+                    isInvalid={!!errors.gst_number}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.gst_number}
+                  </Form.Control.Feedback>
+                </Col>
+              )}
             </Row>
           </Form>
         </Modal.Body>
@@ -727,6 +754,23 @@ function AddDriver() {
                   <option value="Sub-contractor">Sub-contractor (Individual)</option>
                 </Form.Select>
               </Col>
+              {formData.pay_mode === 'Sub-contractor' && (
+                <Col xs={12} md={6} className="mb-3">
+                  <Form.Label htmlFor="edit_gst_number">GST Number</Form.Label>
+                  <Form.Control
+                    id="edit_gst_number"
+                    type="text"
+                    name="gst_number"
+                    value={formData.gst_number}
+                    onChange={handleChange}
+                    placeholder="e.g., 123456789 RT0001"
+                    isInvalid={!!errors.gst_number}
+                  />
+                  <Form.Control.Feedback type="invalid">
+                    {errors.gst_number}
+                  </Form.Control.Feedback>
+                </Col>
+              )}
             </Row>
           </Form>
         </Modal.Body>
@@ -778,6 +822,12 @@ function AddDriver() {
                   </span>
                 </Col>
               </Row>
+              {driverToView.pay_mode === 'Sub-contractor' && (
+                <Row className="mb-3">
+                  <Col sm={4}><strong>GST Number:</strong></Col>
+                  <Col sm={8}>{driverToView.gst_number || '-'}</Col>
+                </Row>
+              )}
               <Row className="mb-3">
                 <Col sm={4}><strong>Created At:</strong></Col>
                 <Col sm={8}>

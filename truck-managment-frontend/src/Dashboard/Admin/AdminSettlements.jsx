@@ -371,6 +371,11 @@ const AdminSettlements = () => {
                           {statementData.driver?.pay_mode || 'Driver'}
                         </Badge>
                       </h4>
+                      {statementData.driver?.pay_mode === 'Sub-contractor' && statementData.driver?.gst_number && (
+                        <p className="mb-1" style={{ fontSize: '14px' }}>
+                          <strong>GST #:</strong> {statementData.driver.gst_number}
+                        </p>
+                      )}
                       <p className="mb-0" style={{ fontSize: '14px' }}>
                         Period: {startDate} to {endDate}
                       </p>
